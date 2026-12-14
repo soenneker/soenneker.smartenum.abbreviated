@@ -47,6 +47,6 @@
     <ItemGroup>
         <PackageReference Include="Soenneker.Extensions.String" Version="11.0.851" />
         <PackageReference Include="Soenneker.Extensions.Type" Version="11.0.736" />
-        <PackageReference Include="Soenneker.SmartEnum.Named" Version="11.0.60" />
+        <PackageReference Include="Soenneker.SmartEnum.Named" Version="11.0.61" />
     </ItemGroup>
 </Project>
