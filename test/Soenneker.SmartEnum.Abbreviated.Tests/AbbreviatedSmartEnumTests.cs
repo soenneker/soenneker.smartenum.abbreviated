@@ -10,8 +10,11 @@ public class AbbreviatedSmartEnumTests : HostedUnitTest
     }
 
     [Test]
-    public void Default()
+    public async System.Threading.Tasks.Task RegisteredOptionsRespectNameOrder()
     {
-
+        var alpha = new TestOption("Alpha", 1, true);
+        var zulu = new TestOption("Zulu", 2, false);
+        TestOption.RegisterAbbreviationOptions([zulu, alpha]);
+        await Assert.That(TestOption.FromAbbreviation("alpha").Value).IsEqualTo(1);
     }
 }

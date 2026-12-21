@@ -58,7 +58,17 @@ public abstract class AbbreviatedSmartEnum<[DynamicallyAccessedMembers(Dynamical
         lock (_optionsLock)
         {
             _optionsRead = true;
-            List<TEnum> enums = (_registeredOptions ?? typeof(TEnum).GetFieldsOfType<TEnum>()).OrderBy(t => t.Name).ToList();
+            List<TEnum> enums = _registeredOptions ?? typeof(TEnum).GetFieldsOfType<TEnum>();
+            // Preserve stable, culture-sensitive ordering when the options are not already sorted.
+            for (int i = 1; i < enums.Count; i++)
+            {
+                if (string.Compare(enums[i - 1].Name, enums[i].Name, StringComparison.CurrentCulture) <= 0)
+                    continue;
+
+                enums = enums.OrderBy(static option => option.Name).ToList();
+                break;
+            }
+
             if (enums.Count != 0)
                 StaticIgnoreCase = enums[0].IgnoreCase;
             return enums;
